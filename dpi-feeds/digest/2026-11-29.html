@@ -1,0 +1,24 @@
+<b>DPI-дайджест · 29.11.2026</b>
+<b>Инструменты</b>
+<b>B4 v1.94.0</b> - группы сетов (перенос, включение и экспорт одним файлом, публикация группы в хаб с общим рейтингом), резолвер из DNS-результатов DPI Detector добавляется в сет одной кнопкой, вид "Таблица", <code>Collect detected IPs</code> вместе с <code>Reuse WSSIZE connection</code> в одном сете · <a href="https://github.com/DanielLavrushin/b4/releases/tag/v1.94.0">подробнее</a>
+
+<b>b4hub v1.11.0</b> - каталог принимает группы до 10 сетов как одну запись, голосование за группу целиком · <a href="https://github.com/DanielLavrushin/b4hub/releases/tag/v1.11.0">подробнее</a>
+
+<b>zapret-discord-youtube 2.0.0-rc2</b> - Flowseal добавил стратегии <code>YouTube WS</code>/<code>WS2</code> для случаев, когда ролики не грузятся вовсе: на <code>googlevideo.com</code> маленькое TCP-окно <code>wssize:wsize=1:scale=1</code> плюс новый <code>wssize_compensate</code>, автор пишет, что это медленнее, но лучше стокового wssize 1:1. <i>подтверждено в коде</i> · <a href="https://github.com/Flowseal/zapret-discord-youtube/releases/tag/2.0.0-rc2">источник</a>
+
+<b>SpoofDPI</b> - TUN-режим теперь маршрутизирует IPv6 на Linux, macOS и FreeBSD. <i>подтверждено в коде</i> · <a href="https://github.com/xvzc/SpoofDPI/commit/9b3a81b">источник</a>
+
+<b>Обсуждения</b>
+<b>Обрыв после 16 КБ на МТС</b> - на Habr Red Atlas запустил отдельный тест обрыва после первой TLS-записи: с МТС (AS30881) он сработал на всех проверенных адресах Hetzner, Vultr, DigitalOcean, Contabo и OVH, с мобильной точки Билайна в Ярославле - в 20 загрузках из 28, с пяти других сетей обрыва нет. <i>измерено</i> · <a href="https://habr.com/ru/articles/1113584/">источник</a>
+
+<b>Бан IP VPS и прямой выход в RU</b> - на ntc.party несколько участников связывают блокировку входного IP VPS с выходом в российские ресурсы с того же адреса; bol-van проверил на торрентах: при in=out адрес заблокировали на следующий день, при выходе через WARP - нет. <i>несколько отчетов</i> · <a href="https://ntc.party/t/26706/136">источник</a>
+
+<b>Шейпинг CloudFront для Twitch и Kick</b> - на ntc.party сообщают о выборочном замедлении HLS-узлов <code>*.j.cloudfront.hls.ttvnw.net</code> и <code>*.cloudfront.hls.live-video.net</code> по отдельным IP около недели; еще два пользователя в issues Flowseal пишут, что Twitch не грузится у разных провайдеров. <i>несколько отчетов</i> · <a href="https://ntc.party/t/17013/1500">источник</a>
+
+<b>Отпечаток XMC в Xray</b> - в issue Xray-core разбирают, что маскировка XMC под Minecraft после входа шлет ровно один кадр 11 байт каждые 50 мс в обе стороны, а реальный клиент - 3-28 пакетов разной длины, и предлагают фоновый трафик и настраиваемый тик с jitter. <i>предложение, еще не в коде</i> · <a href="https://github.com/XTLS/Xray-core/issues/7517">источник</a>
+
+<b>Адреса Cloudflare для Discord CDN</b> - на ntc.party сообщают, что снова заблокированы <code>162.159.130.233</code> и диапазон <code>162.159.[128-130,133-134].232</code>, через которые отдается <code>cdn.discordapp.com</code>. <i>единичный отчет</i> · <a href="https://ntc.party/t/17013/1499">источник</a>
+
+<b>googlevideo и кэш провайдера на Дом.ру</b> - на ntc.party сообщают, что YouTube переключается на провайдерский GGC-узел, где куски видео обрываются, а зарубежные узлы отдают нормально; похожую жалобу на Дом.ру прислали и в issues Flowseal. <i>единичный отчет</i> · <a href="https://ntc.party/t/26415/354">источник</a>
+
+<i>Собрано автоматически.</i>
