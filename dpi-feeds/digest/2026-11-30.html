@@ -1,0 +1,33 @@
+<b>DPI-дайджест · 30.11.2026</b>
+
+<b>Инструменты</b>
+<b>SpoofDPI: IPv6-фейки в TUN</b> - xvzc добавил в TUN-режим пересылку IPv6 и отправку fake-пакетов по IPv6, а также работу в IPv6-only сетях через NAT64. <i>подтверждено в коде</i> · <a href="https://github.com/xvzc/SpoofDPI/commit/d719cf1">источник</a>
+
+<b>zapret2: режим --interpreter</b> - bol-van добавил в nfqws2 <code>--interpreter</code>: встроенный Lua-движок запускает произвольные скрипты без перехвата и песочницы, например для своих тестов стратегий без отдельного Lua. <i>подтверждено в коде</i> · <a href="https://github.com/bol-van/zapret2/commit/c9fc73b57a430afa46c3e23e21c6360b58e281fd">источник</a>
+
+<b>chimera-project</b> - olcRTC v2.0: ядро из форка ghostlane, число провайдеров выросло с 3 до 6, панель lucx-ui, olcRTC теперь открытый пункт меню без пароля · <a href="https://gitlab.com/netwalker071778/chimera-project/-/commit/345273925f0a9d13814a414c10b19765c4231bf3">подробнее</a>
+
+<b>Обсуждения</b>
+<b>Обрыв после 16 КБ измерен</b> - Red Atlas на Habr: с МТС (AS30881) поток после TLS-рукопожатия замирает ровно на 16 384 байтах без RST и FIN на всех проверенных адресах Hetzner, Vultr, DigitalOcean, Contabo и OVH, с пяти других сетей обрыва нет. <i>измерено</i> · <a href="https://habr.com/ru/articles/1113584/">источник</a>
+
+<b>Картинки в Discord: блок по IP</b> - за неделю 7 жалоб у Flowseal на незагружающиеся изображения в Discord, а на ntc.party сообщают, что адреса <code>162.159.[128-130,133-134].232</code> и <code>162.159.130.233</code> для <code>cdn.discordapp.com</code> снова заблокированы - значит, обычная desync-стратегия тут не поможет. <i>несколько отчетов</i> · <a href="https://ntc.party/t/17013/1499">источник</a>
+
+<b>Блок всего IPv4 после одного запроса</b> - на ntc.party сообщают, что на мобильной сети после одного запроса к адресу VPN-сервиса сразу перестают отвечать по IPv4 все проверочные сайты за Cloudflare, а по IPv6 они продолжают работать. <i>единичный отчет</i> · <a href="https://ntc.party/t/17013/1501">источник</a>
+
+<b>Бан VPS: вход и выход на одном IP</b> - bol-van на ntc.party: торренты через VPS с одним IP на вход и выход привели к бану на следующий день, а с выходом через WARP бана не было. <i>единичный эксперимент</i> · <a href="https://ntc.party/t/26706/136">источник</a>
+
+<b>Steam и подсети Akamai</b> - с 19.11 у многих не работают магазин и новости Steam; в issue у Flowseal связывают это с фильтрацией подсетей Akamai, а на ntc.party сообщают о блоке TCP ко всем IP Akamai, Arelion и Amazon на мобильном Билайне в Ростове. <i>несколько отчетов</i> · <a href="https://github.com/Flowseal/zapret-discord-youtube/issues/19177">источник</a>
+
+<b>Шейпинг CloudFront: Twitch и Kick</b> - на ntc.party сообщают, что уже около недели режут скорость до CloudFront, включая часть видеосерверов Twitch <code>*.j.cloudfront.hls.ttvnw.net</code> и Kick, причем выборочно по IP; у Flowseal за тот же период 2 жалобы на бесконечную загрузку Twitch. <i>несколько отчетов</i> · <a href="https://ntc.party/t/17013/1500">источник</a>
+
+<b>YouTube: GGC и QUIC</b> - на ntc.party сообщают, что локальные GGC-кэши внутри РФ постепенно отключаются, и что успех QUIC к <code>*.googlevideo.com</code> устойчиво зависит от исходного UDP-порта и IP назначения. <i>несколько отчетов</i> · <a href="https://ntc.party/t/26415/336">источник</a>
+
+<b>МТС режет ClientHello с ML-KEM</b> - на ntc.party сообщают, что на мобильном МТС обрывается ClientHello с ML-KEM, который не помещается в первый пакет вместе с полным SNI, а с <code>--curves X25519</code> соединение проходит; автор считает это побочным эффектом борьбы со split-стратегиями. <i>единичный отчет</i> · <a href="https://ntc.party/t/17013/1490">источник</a>
+
+<b>Ростелеком: белые SNI на Cloudflare</b> - на ntc.party сообщают, что на Ростелекоме подстановка SNI из белого списка перестала помогать для адресов Cloudflare. <i>единичный отчет</i> · <a href="https://ntc.party/t/17013/1496">источник</a>
+
+<b>Xray XMC: метроном как отпечаток</b> - в Xray-core предлагают сломать главный отпечаток транспорта XMC (ровно один 11-байтный кадр каждые 50 мс) фоновым трафиком с разной длиной пакетов и джиттером тика. <i>предложение</i> · <a href="https://github.com/XTLS/Xray-core/issues/7517">источник</a>
+
+<b>Xray: session resumption не работает с uTLS</b> - в Xray-core нашли, что <code>enableSessionResumption</code> на клиенте ни на что не влияет: copyConfig не передает кэш сессий в uTLS, и ClientHello никогда не содержит <code>pre_shared_key</code>. <i>единичный отчет с разбором кода</i> · <a href="https://github.com/XTLS/Xray-core/issues/7523">источник</a>
+
+<i>Собрано автоматически.</i>
