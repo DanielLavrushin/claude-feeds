@@ -1,0 +1,21 @@
+<b>DPI-дайджест · 03.12.2026</b>
+
+<b>Инструменты</b>
+<b>Flowseal: режим YouTube WS</b> - в zapret-discord-youtube (тег 2.0.0-rc3) появился переключаемый профиль для googlevideo на основе wssize и Lua-функция <code>wssize_first_retry</code>, которая сбрасывает RST первое соединение, начатое без отслеженного SYN, чтобы клиент переподключился уже под wssize. <i>подтверждено в коде</i> · <a href="https://github.com/Flowseal/zapret-discord-youtube/commit/5c5e0ca">источник</a>
+
+<b>Flowseal: новые позиции split</b> - в ALT, ALT7, EXP и FAKE TLS AUTO ALT вместо одного-двух разрезов теперь нарезка по нескольким точкам (например <code>pos=1,sld+2,midsld+2,endhost-3</code>), в части из них с <code>seqovl=600-717</code>, а в ALT13 добавлен отдельный профиль для <code>googlevideo.com</code> с серией нулевых fake; смена стратегий обычно значит, что старые перестали работать. <i>подтверждено в коде</i> · <a href="https://github.com/Flowseal/zapret-discord-youtube/commit/9f831a0">источник</a>
+
+<b>dpibreak v0.7.0-rc1</b> - тестовый пре-релиз, в репозитории появилось Android-приложение (root) с настройками <code>--segment-order</code> и <code>--fake</code>. <i>подтверждено в коде</i> · <a href="https://github.com/dilluti0n/dpibreak/commit/c794f79">источник</a>
+
+<b>ByeDPI: fallback на другой прокси</b> - hufrea напомнил, что в master есть <code>--connect-to</code>: вместе с <code>--auto=torst</code> соединения, получившие timeout или reset, уходят в указанный socks-прокси. <i>со слов автора</i> · <a href="https://github.com/hufrea/byedpi/issues/426#issuecomment-7359649465">источник</a>
+
+<b>chimera-project</b> - 10 коммитов: модули для telemt (MTProxy), каскад mieru в двух режимах (L4 и L7), синхронизация установщика AmneziaWG · <a href="https://gitlab.com/netwalker071778/chimera-project/-/commit/9ca54be4b85de9634cc030075d4628b724c66902">подробнее</a>
+
+<b>Обсуждения</b>
+<b>YouTube: нестабильные GGC</b> - на ntc.party и в трекере youtubeUnblock сообщают, что стратегии для googlevideo держатся около суток, а зарубежные GGC требуют более сильной TLS-стратегии, чем основной домен; после пробоя их по TLS начинает срабатывать и QUIC fake. <i>несколько отчетов</i> · <a href="https://ntc.party/t/26415/361">источник</a>
+
+<b>nfqws2 и lua lanes</b> - bol-van пробует добавить в zapret2 рабочие потоки для блокирующих операций (резолв, HTTP-запросы), что позволило бы сделать автономный тестер стратегий внутри nfqws2; работа на паузе из-за багов lanes 4.0. <i>со слов автора</i> · <a href="https://ntc.party/t/61/305">источник</a>
+
+<b>wssize и скорость загрузки</b> - в zapret2 пользователь сообщает, что со стратегией <code>wssize:wsize=1:scale=6</code> yt-dlp качает в 4-5 раз медленнее, чем через VPN. <i>единичный отчет</i> · <a href="https://github.com/bol-van/zapret2/discussions/361">источник</a>
+
+<i>Собрано автоматически.</i>
