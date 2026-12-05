@@ -1,0 +1,17 @@
+<b>DPI-дайджест · 05.12.2026</b>
+
+<b>Инструменты</b>
+<b>SpoofDPI: fake-stutter</b> - в ветке будущего 1.7.0 xvzc добавил режим, где к каждому реальному сегменту ClientHello отправляется N фейковых копий тех же байт с низким TTL, а реальный сегмент ставится в случайную позицию среди них (<code>--desync-tls-fake-stutter</code>). <i>подтверждено в коде, еще не в релизе</i> · <a href="https://github.com/xvzc/SpoofDPI/commit/9dc5b6f7ffbc59242f7c878b44af323800b173d9">источник</a>
+
+<b>SpoofDPI: фейки с реальными seq/ack и MD5</b> - фейки теперь несут настоящие sequence/acknowledgment номера соединения со сдвигами <code>fake-seq-offset</code>/<code>fake-ack-offset</code>, а опция <code>fake-bad-md5sig</code> добавляет TCP MD5 option, чтобы долетевший до сервера фейк отбрасывался; автор советует включать ее точечно, так как часть сервисов рвет соединение. <i>подтверждено в коде, еще не в релизе</i> · <a href="https://github.com/xvzc/SpoofDPI/commit/8c109958a52f78e596368c01828a052f8fc35f08">источник</a>
+
+<b>SpoofDPI: фейковые QUIC Initial</b> - в TUN и SOCKS5 UDP режимах SpoofDPI разбирает QUIC Initial клиента и перед ним шлет фейковые Initial с незаблокированным <code>safe-sni</code>, который при старте выбирается проверкой TLS-сертификатов из встроенного списка. <i>подтверждено в коде, еще не в релизе</i> · <a href="https://github.com/xvzc/SpoofDPI/commit/f4d78808a6f06572082036396639bac405283cde">источник</a>
+
+<b>SpoofDPI: TTL фейков по числу хопов</b> - TTL фейков считается из выученного числа хопов до сервера (минимум из последних 8 измерений, отдельно по протоколу и IP) с ограничением <code>min</code>/<code>max</code>, плюс фейки для IPv6 и команды <code>probe</code>/<code>livetest</code> для подбора параметров. <i>подтверждено в коде, еще не в релизе</i> · <a href="https://github.com/xvzc/SpoofDPI/commit/0675136361527feca13f192ce1f7a87309261c1b">источник</a>
+
+<b>chimera-project</b> - 4 коммита: правила маршрутизации больше не теряются молча при отмене, TG-уведомления о применении обновлений, самовосстановление зеркал после переустановки · <a href="https://gitlab.com/netwalker071778/chimera-project/-/commit/016b2c7bb146d1e01257b3cbb4e2bef65be00423">подробнее</a>
+
+<b>Обсуждения</b>
+<b>REALITY и устаревший отпечаток ClientHello</b> - в Xray-core предложили серверный JA4-фильтр для REALITY: по разбору автора, legacy-сборки Throne и mihomo отправляют ClientHello Chrome 133, хотя заявляют свежую версию клиента, и такой рассинхрон заметен цензору. <i>единичный отчет</i> · <a href="https://github.com/XTLS/Xray-core/issues/7567">источник</a>
+
+<i>Собрано автоматически.</i>
