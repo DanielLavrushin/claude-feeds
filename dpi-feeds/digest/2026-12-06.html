@@ -1,0 +1,22 @@
+<b>DPI-дайджест · 06.12.2026</b>
+<b>Инструменты</b>
+<b>SpoofDPI v1.7.0</b> - xvzc добавил desync QUIC через fake Initial, TTL фейков по выученному числу хопов (минимум из последних 8), <code>fake-stutter</code> (копии реальных сегментов), <code>fake-bad-md5sig</code>, фейки с реальными TCP seq, IPv6-фейки и команды <code>probe</code>/<code>livetest</code> для подбора. <i>подтверждено в коде</i> · <a href="https://github.com/xvzc/spoofdpi/releases/tag/v1.7.0">источник</a>
+
+<b>chimera-project</b> - 6 коммитов: статус-борд exit-нод в Telegram-боте, починка CI и чистка утечек в дереве · <a href="https://gitlab.com/netwalker071778/chimera-project/-/commit/8d1726a259398a1648e310e10b412d6cc3cd9b7d">подробнее</a>
+
+<b>Обсуждения</b>
+<b>/24 отрезана после рукопожатия</b> - Red Atlas на Habr показал новую амстердамскую /24, где из российских сетей TCP-рукопожатие проходит, а первый же пакет с данными (даже 1 байт) пропадает на всех адресах, включая невыданные; подсети нет в выгрузках реестра, соседняя /24 той же AS работает, из российских облаков все открыто. <i>измерено</i> · <a href="https://habr.com/ru/companies/redatlas/articles/1116424/">источник</a>
+
+<b>Блок части IP Google</b> - на ntc.party два пользователя сообщают о блоке по IP на TLS для <code>*.googleapis.com</code> и <code>i.ytimg.com</code>; параллельно в Flowseal 4 отчета за сутки о пропавших превью YouTube на Ростелекоме, МТС и Билайне. <i>несколько отчетов</i> · <a href="https://ntc.party/t/4625/1735">источник</a>
+
+<b>WireGuard-признаки до 7-го пакета</b> - на ntc.party сообщают, что ТСПУ даже после QUIC-подобного первого пакета с белым SNI проверяет UDP-пакеты со 2-го по 7-й на признаки WireGuard, поэтому для AmneziaWG нужно суммарно не меньше 7 мусорных I/J-пакетов. <i>единичный отчет</i> · <a href="https://ntc.party/t/14849/1445">источник</a>
+
+<b>Ростелеком: Discord и Cloudflare</b> - в Flowseal 4 отчета утром 05.12 о том, что тесты Discord и Cloudflare разом ушли в ERROR при обновленных ipset и hosts, три из них с Ростелекома. <i>несколько отчетов</i> · <a href="https://github.com/Flowseal/zapret-discord-youtube/issues/19436">источник</a>
+
+<b>Tele2, Алтай: AWG до WARP</b> - на ntc.party сообщают, что на мобильном Tele2 AWG-подключение к WARP не проходит при любых I1 и endpoint, MASQUE работает, а HTTPS на нестандартных портах тоже не открывается - автор подозревает блок портов выше <code>465</code>. <i>единичный отчет</i> · <a href="https://ntc.party/t/14849/1430">источник</a>
+
+<b>wssize в zapret2</b> - bol-van пояснил, что <code>forced_cutoff=no</code> фактически отключает cutoff и wssize действует до конца соединения или connbytes; на Windows для этого нужен <code>--wf-tcp-empty</code>, иначе пустые ACK уходят с окном 255. <i>пояснение автора</i> · <a href="https://ntc.party/t/21161/1437">источник</a>
+
+<b>REALITY и JA4</b> - в Xray предлагают фильтр JA4 для REALITY: legacy-сборки Throne и mihomo шлют ClientHello Chrome 133, заявляя новую версию, и <code>minClientVer</code> этого не ловит. <i>единичный отчет</i> · <a href="https://github.com/XTLS/Xray-core/issues/7567">источник</a>
+
+<i>Собрано автоматически.</i>
