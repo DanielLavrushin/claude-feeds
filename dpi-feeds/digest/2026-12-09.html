@@ -1,0 +1,33 @@
+<b>DPI-дайджест · 09.12.2026</b>
+
+<b>Инструменты</b>
+<b>B4 v1.95.1</b> - Detection Timeout для Collect detected IPs теперь от 500 мс, фикс потери адресов, когда приложение закрывает неотвеченные соединения · <a href="https://github.com/DanielLavrushin/b4/releases/tag/v1.95.1">подробнее</a>
+
+<b>b4hub v1.12.0</b> - Telegram-уведомления в отдельный топик форум-группы, единый выбор провайдера с DPI Detector роутеров · <a href="https://github.com/DanielLavrushin/b4hub/releases/tag/v1.12.0">подробнее</a>
+
+<b>zapret2: внешние Lua-модули в winws2</b> - bol-van добавил динамическую сборку winws2 с luajit DLL и описал сборку модулей (SPCDNS, luautf8) под Windows и BSD, чтобы стратегии могли подключать их через require. <i>подтверждено в коде</i> · <a href="https://github.com/bol-van/zapret2/commit/418056d">источник</a>
+
+<b>DPIBreak: задержка сегментов без sleep</b> - отложенные сегменты ClientHello теперь ставятся в очередь с сохранением порядка внутри flow, на Linux перехват переехал на postrouting в nftables, для Windows появилась иконка в трее. <i>подтверждено в коде</i> · <a href="https://github.com/dilluti0n/dpibreak/commit/d53c625">источник</a>
+
+<b>SpoofDPI: --ip-family</b> - опция <code>--ip-family</code> заменила <code>--ipv6</code> (несовместимое изменение), NAT64-адреса трактуются как IPv6, TUN захватывает только выбранное семейство. <i>подтверждено в коде</i> · <a href="https://github.com/xvzc/SpoofDPI/commit/bdcc943">источник</a>
+
+<b>chimera-project</b> - 3 фикса: dpi/knock больше не банит активных клиентов и ставит knock-правила до ufw, исправлены удаление mieru-аккаунтов и падение health-проверки каскада · <a href="https://gitlab.com/netwalker071778/chimera-project/-/commit/370723a800b4f1f8610f93029bb4125c9d07f8de">подробнее</a>
+
+<b>Обсуждения</b>
+<b>Блокировка по SNI на зарубежных хостерах</b> - замер с российских точек: на адреса Hetzner, DigitalOcean, OVH и Vultr ClientHello с SNI <code>google.com</code>, <code>microsoft.com</code>, <code>apple.com</code>, <code>github.com</code>, <code>vk.com</code> и др. остается без ответа (0 из 12), а с <code>example.com</code>, <code>wikipedia.org</code> или без SNI проходит; на Contabo и Selectel те же имена проходят. По IP закрыто около 1% адресов крупных хостеров и до 12% у мелких, блокируются отдельные адреса, а не /24. <i>измерено</i> · <a href="https://habr.com/ru/articles/1117596/">источник</a>
+
+<b>ТСПУ режет данные после первого сегмента</b> - на T2 и МТС описан stateful-фильтр: TCP handshake и первый сегмент с данными проходят, все следующие сегменты клиента молча дропаются без RST; решение привязано к паре "адрес сервера или его /24 + блок абонента", а не к fingerprint, помогла только смена /24. <i>единичный отчет (с экспериментами)</i> · <a href="https://github.com/XTLS/Xray-core/discussions/7598">источник</a>
+
+<b>YouTube: отвалились превью</b> - на ntc.party сообщают, что за два дня последовательно перестали работать стратегии для <code>i.ytimg.com</code>, затем и для остальных доменов YouTube, кроме googlevideo; в issues Flowseal за сутки еще 4 жалобы на картинки в YouTube, Discord и Instagram. <i>несколько отчетов</i> · <a href="https://ntc.party/t/21161/1448">источник</a>
+
+<b>Discord: бесконечное подключение к RTC</b> - 3 независимые жалобы за сутки на голосовые каналы Discord с zapret-discord-youtube, технических деталей нет. <i>несколько отчетов</i> · <a href="https://github.com/Flowseal/zapret-discord-youtube/issues/19575">источник</a>
+
+<b>ClientHello с первым сегментом короче 6 байт</b> - в DPIBreak разобрали случай, когда клиент сам шлет первый байт ClientHello отдельным сегментом (так делает AdGuard в Stealth Mode): правила, распознающие ClientHello по байтам 0 и 5, его не видят, и обход на роутере не срабатывает. <i>подтверждено в коде</i> · <a href="https://github.com/dilluti0n/dpibreak/issues/64">источник</a>
+
+<b>Дом.ру Ростов-на-Дону: блок по IP AS4694</b> - на ntc.party сообщают о блокировке TCP-соединений к адресам AS4694, в том числе <code>i.pximg.net</code> и <code>s.pximg.net</code>. <i>единичный отчет</i> · <a href="https://ntc.party/t/4625/1740">источник</a>
+
+<b>CircumVolve</b> - опубликован код системы, которая подбирает способы обхода с помощью LLM (проверялась на цензуре Китая, Ирана и Казахстана, на ТСПУ нет); bol-van в обсуждении отметил, что в Туркменистане блокируют подсети вплоть до /16. <i>измерено</i> · <a href="https://ntc.party/t/26856/1">источник</a>
+
+<b>AmneziaWG к WARP</b> - на ntc.party сообщают, что соединение стабильно поднимается, когда мусорных I- и J-пакетов в сумме не меньше 7 (<code>Jc=7</code>), и что повторный коннект со статичным фейком прошел только через 120 минут. <i>единичные отчеты</i> · <a href="https://ntc.party/t/14849/1465">источник</a>
+
+<i>Собрано автоматически.</i>
