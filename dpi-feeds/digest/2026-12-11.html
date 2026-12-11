@@ -1,0 +1,24 @@
+<b>DPI-дайджест · 11.12.2026</b>
+<b>Инструменты</b>
+<b>B4 v1.95.2</b> - IP из панели Collected IPs можно добавить в сет прямо с дашборда, Discovery сначала пробует стратегии существующих сетов, исправлена Escalation через прокси · <a href="https://github.com/DanielLavrushin/b4/releases/tag/v1.95.2">подробнее</a>
+
+<b>zapret2: applist</b> - bol-van добавил в nfqws2/winws2 фильтр профилей по процессу (<code>--applist</code>, <code>--filter-applist</code>, <code>--filter-applist-neg</code>), пока для Windows, код подготовлен под другие платформы. <i>подтверждено в коде</i> · <a href="https://github.com/bol-van/zapret2/commit/14b3380">источник</a>
+
+<b>zapret2: wssize_fixer</b> - состояние теперь хранится отдельно для каждого экземпляра функции, ошибка в <code>cutoff</code> отключает экземпляр; bol-van напоминает, что wssize должен работать с SYN и после <code>--filter-l7=tls</code> не сработает. <i>подтверждено в коде</i> · <a href="https://github.com/bol-van/zapret2/commit/12599b0">источник</a>
+
+<b>dpibreak: задержка split</b> - сегменты, отложенные через <code>--delay-ms</code>, теперь ставятся в очередь, и обработка остальных пакетов во время задержки не останавливается. <i>подтверждено в коде</i> · <a href="https://github.com/dilluti0n/dpibreak/commit/1784ad7">источник</a>
+
+<b>Обсуждения</b>
+<b>Замер хостеров Red Atlas</b> - на Habr опубликован замер 71 тыс. подсетей: ClientHello с SNI <code>google.com</code> к Hetzner, OVH, DigitalOcean и Vultr не получает ответа (0 из 12), а с мобильных МТС, Билайн и МегаФон поток к ним, Contabo и Gcore обрывается после 16 КБ; Leaseweb и российские облака чистые. <i>измерено</i> · <a href="https://habr.com/ru/companies/redatlas/articles/1118354/">источник</a>
+
+<b>Обрыв после 16 КБ решается по сети хостера</b> - на Habr разбор: соединение не рвется, а замерзает на 14-24 КБ от сервера, одинаково для Reality и AmneziaWG на узлах одной AS; авторы советуют проверку узла с 32 КБ случайных заголовков вместо <code>generate_204</code>. <i>единичный отчет</i> · <a href="https://habr.com/ru/articles/1117762/">источник</a>
+
+<b>Википедия по IPv4</b> - на ntc.party сообщают, что с утра 11.12 <code>www.wikipedia.org</code> недоступна по IPv4 (<code>185.15.59.224</code>), по IPv6 и <code>ru.wikipedia.org</code> открывается; подтвердил модератор форума. <i>несколько отчетов</i> · <a href="https://ntc.party/t/4625/1741">источник</a>
+
+<b>WARP: выборочные блокировки endpoint</b> - на ntc.party сообщают, что у Тис Диалог (Калининград) перестали отвечать <code>162.159.192.1</code>-<code>.10</code> при живых соседних адресах, смена SNI в I1 не помогает; другой пользователь видит перенос точек на colo DME, в Flowseal тоже есть жалобы на WARP. <i>несколько отчетов</i> · <a href="https://ntc.party/t/14849/1470">источник</a>
+
+<b>Превью YouTube и картинки Discord</b> - в Flowseal с 05.12 около 8 сообщений, что с zapret-discord-youtube 2.0.0 не грузятся превью YouTube и изображения Discord, при этом через VPN все работает; причина неясна из источника. <i>несколько отчетов</i> · <a href="https://github.com/Flowseal/zapret-discord-youtube/issues/19635">источник</a>
+
+<b>TURN через VK</b> - на ntc.party сообщают, что обход белых списков через TURN-серверы VK (vk-turn-proxy) перестал работать, предположительно из-за запрета анонимных звонков в VK. <i>единичный отчет</i> · <a href="https://ntc.party/t/21884/237">источник</a>
+
+<i>Собрано автоматически.</i>
