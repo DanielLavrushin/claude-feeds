@@ -1,0 +1,20 @@
+<b>DPI-дайджест · 12.12.2026</b>
+<b>Инструменты</b>
+<b>Xray XDRIVE</b> - транспорт через Google Drive получил selective acknowledgments и другие оптимизации передачи (несовместимо со старыми версиями), а ChromeParrot для QUIC/HTTP3 временно отключен, чтобы сервер Google Drive отдавал промежуточные сертификаты. <i>подтверждено в коде</i> · <a href="https://github.com/XTLS/Xray-core/commit/c932fd8">источник</a>
+
+<b>zapret2: детектор удач</b> - bol-van изменил <code>standard_success_detector</code> в zapret-auto: HTTP-ответ без редиректа 302/307 или с не-DPI редиректом теперь считается успехом, отключается аргументом <code>no_http_redirect</code>. <i>подтверждено в коде</i> · <a href="https://github.com/bol-van/zapret2/commit/ba458e5">источник</a>
+
+<b>DPIBreak</b> - <code>--delay-ms</code> теперь ставится между всеми сегментами по <code>--segment-order</code>, отложенные сегменты ставятся в очередь вместо sleep с сохранением порядка в потоке. <i>подтверждено в коде</i> · <a href="https://github.com/dilluti0n/dpibreak/commit/8491d8f">источник</a>
+
+<b>sing-box: MASQUE</b> - в MASQUE-клиент добавлены статические адреса и protocol options. <i>подтверждено в коде</i> · <a href="https://github.com/SagerNet/sing-box/commit/68c1bbcb">источник</a>
+
+<b>Обсуждения</b>
+<b>Википедия по SNI</b> - на ntc.party сообщают о мигающей блокировке поддоменов <code>wikipedia.org</code> и <code>wikimedia.org</code> по SNI на проводных и мобильных Т2, Билайн и Ростелеком в Москве, временами вместе с <code>ru.wikipedia.org</code>. <i>несколько отчетов</i> · <a href="https://ntc.party/t/4625/1744">источник</a>
+
+<b>Discord: голос и стримы</b> - на ntc.party сообщают, что голос и демонстрация экрана отвалились, правило для UDP-портов <code>50000-65535</code> перестало помогать, а с диапазоном <code>19294-19344</code> все снова работает; в трекере Flowseal в те же сутки тоже много жалоб на голос и RTC. <i>несколько отчетов, обход портами - единичный отчет</i> · <a href="https://ntc.party/t/9555/247">источник</a>
+
+<b>Google на мобильном Билайне</b> - на ntc.party сообщают, что в Ростове-на-Дону заблокированы все IP AS15169 на <code>443/TCP</code>, при этом <code>80/TCP</code> и QUIC на <code>443/UDP</code> работают. <i>единичный отчет</i> · <a href="https://ntc.party/t/4625/1745">источник</a>
+
+<b>WARP</b> - в трекере Flowseal несколько пользователей (в т.ч. МТС, Киров) пишут, что примерно с 9 декабря WARP перестал подключаться и с zapret, и без него. <i>несколько отчетов</i> · <a href="https://github.com/Flowseal/zapret-discord-youtube/issues/19681">источник</a>
+
+<i>Собрано автоматически.</i>
