@@ -1,0 +1,19 @@
+<b>DPI-дайджест · 13.12.2026</b>
+
+<b>Инструменты</b>
+<b>zapret2: фильтр по процессам</b> - bol-van добавил в winws2 профильные фильтры по именам процессов (<code>--applist</code>, <code>--filter-applist</code>, <code>--filter-app-status=known|unknown</code>), так что обход можно включать только для нужных программ; пока только Windows, работает только при включенном conntrack. <i>подтверждено в коде</i> · <a href="https://github.com/bol-van/zapret2/commit/e8bf607">источник</a>
+
+<b>SpoofDPI: правила per-host</b> - в main появились опции <code>--desync-rule</code>, <code>--dns-rule</code> и <code>--conn-rule</code> для задания схем desync, DNS и соединения по отдельным хостам. <i>подтверждено в коде</i> · <a href="https://github.com/xvzc/SpoofDPI/commit/943c8e4">источник</a>
+
+<b>Обсуждения</b>
+<b>Периодические блокировки "по расписанию"</b> - на ntc.party несколько участников (около 6) сообщают, что подсети Wikipedia, а также части Google, Cloudflare, Amazon и DigitalOcean блокируются на 10-15 минут раз в 1-2 часа: TCP handshake проходит, но после первого пакета с данными ответа нет вообще, независимо от SNI и содержимого; ICMP при этом проходит. <i>несколько отчетов</i> · <a href="https://ntc.party/t/4884/49">источник</a>
+
+<b>Белые списки на мобильном: решает IP, а не SNI</b> - замер на 35 модемах на Habr показал, что фильтр смотрит сначала на адрес: белый SNI к чужому IP не помогает, клиентские VM в Yandex Cloud закрыты при открытом <code>yandex.ru</code>, а второй слой по SNI есть лишь примерно на четверти модемов; ICMP живет по тому же списку. <i>измерено</i> · <a href="https://habr.com/ru/companies/redatlas/articles/1119292/">источник</a>
+
+<b>Flowseal 2.0.0: Discord и картинки YouTube</b> - в zapret-discord-youtube за сутки 5 независимых отчетов (Ростелеком в нескольких регионах, Seven Sky, Дом.ру), что Discord и превью/картинки YouTube не работают ни на одной из стратегий. <i>несколько отчетов</i> · <a href="https://github.com/Flowseal/zapret-discord-youtube/issues/19699">источник</a>
+
+<b>Cloudflare <code>172.64.0.0/13</code>: блок после нескольких пакетов</b> - на ntc.party сообщают, что к подсети проходят первые 5 ping, затем тишина, и TCP так же обрывается после нескольких пакетов. <i>единичный отчет</i> · <a href="https://ntc.party/t/17013/1510">источник</a>
+
+<b>googlevideo, Wikipedia и Steam CDN: TLS со 2-20 попытки</b> - на ntc.party сообщают, что TLS handshake с этими хостами устанавливается лишь после нескольких повторов при любых стратегиях (fake, split, wssize), похоже на дроп части пакетов к отдельным AS. <i>единичный отчет</i> · <a href="https://ntc.party/t/26415/417">источник</a>
+
+<i>Собрано автоматически.</i>
