@@ -1,0 +1,25 @@
+<b>DPI-дайджест · 14.12.2026</b>
+
+<b>Инструменты</b>
+<b>zapret2 v1.0.9</b> - bol-van добавил <code>wssize_fixer</code> (вариант wssize, который возвращает скорость скачивания ценой сопровождения соединения до конца), фильтр профилей по процессам applist в winws2 и режим lua-интерпретатора <code>--interpreter</code>. <i>подтверждено в коде</i> · <a href="https://github.com/bol-van/zapret2/releases/tag/v1.0.9">источник</a>
+
+<b>SpoofDPI v1.8.2</b> - исправлен разбор ClientHello без расширений и CONNECT, где первая запись не ClientHello; в ветке разработки готовится 2.0 с новым синтаксисом правил <code>--desync-rule</code>, захватом пакетов без libpcap на macOS/FreeBSD и единым параметром TLS split. <i>подтверждено в коде</i> · <a href="https://github.com/xvzc/spoofdpi/releases/tag/v1.8.2">источник</a>
+
+<b>sing-box: MASQUE и Naive preamble</b> - в ветке разработки появились клиент и эндпоинты MASQUE, preamble в naive outbound и двунаправленный splice для VLESS Vision. <i>подтверждено в коде</i> · <a href="https://github.com/SagerNet/sing-box/commit/4b1cbc8c2">источник</a>
+
+<b>chimera-project</b> - детектор медленного DNS на выходных нодах, новый модуль geo_guard для гео-правил и укрепленный TLS-мост для WARP · <a href="https://gitlab.com/netwalker071778/chimera-project/-/commit/ff7f8332b3cd0b2a0f308977ae59bfdf7c3cc19b">подробнее</a>
+
+<b>Обсуждения</b>
+<b>Блокировка части IP Google</b> - на ntc.party сообщают о срыве TLS-хендшейка к 5 из 8 адресов <code>www.google.com</code> (ЭрТелеком, Омск) и о блоке почти всей подсети <code>173.194.0.0/16</code> по TLS, что ломает YouTube и Google Drive. <i>несколько отчетов</i> · <a href="https://ntc.party/t/4625/1748">источник</a>
+
+<b>Не грузятся превью YouTube</b> - в трекере Flowseal за сутки 4 новых отчета о том, что не загружаются превью и аватарки (<code>i.ytimg.com</code>), часть пишет, что проблема длится около недели и обычные фиксы не помогают. <i>несколько отчетов</i> · <a href="https://github.com/Flowseal/zapret-discord-youtube/issues/19738">источник</a>
+
+<b>PyPI и Fastly по IP</b> - замер через RIPE Atlas показал, что из России отвечает только 1 из 4 адресов <code>pypi.org</code>, остальные отключались по одному примерно раз в две недели; на ntc.party подтверждают блок IP Fastly у нескольких московских провайдеров при рабочем IPv6. <i>измерено</i> · <a href="https://habr.com/ru/companies/redatlas/articles/1119566/">источник</a>
+
+<b>Бан VPS даже при whitelist-доступе</b> - на ntc.party сообщают о бане сервера, где прокси были закрыты для всех, кроме одного домашнего IP; bol-van предлагает вход по IPv6 и выход по IPv4, но участники пишут о точечных банах отдельных IPv6-адресов. <i>несколько отчетов</i> · <a href="https://ntc.party/t/25993/154">источник</a>
+
+<b>Полный блок QUIC на googlevideo</b> - пользователь zapret2 на OpenWrt сообщает, что провайдер полностью блокирует QUIC к <code>googlevideo.com</code>, и переход на TCP заметно медленнее. <i>единичный отчет</i> · <a href="https://github.com/Flowseal/zapret-discord-youtube/issues/19727">источник</a>
+
+<b>Turnable снова работает</b> - на ntc.party автор Turnable (туннель через TURN-серверы для обхода белых списков) сообщает о двух рабочих способах: VK с авторизацией и VK Teams без нее. <i>единичный отчет</i> · <a href="https://ntc.party/t/24402/126">источник</a>
+
+<i>Собрано автоматически.</i>
