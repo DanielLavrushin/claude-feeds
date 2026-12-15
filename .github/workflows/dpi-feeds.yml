@@ -69,11 +69,13 @@ jobs:
             || { rm -f $OUT/items.tmp; echo "comment title join failed" >> $OUT/errors.txt; }
           # release notes for the digest (WebFetch is refused in its runs, git tags carry no notes)
           : > $OUT/releases.jsonl
-          for R in DanielLavrushin/b4 DanielLavrushin/b4hub DanielLavrushin/asuswrt-merlin-xrayui bol-van/zapret bol-van/zapret2 hufrea/byedpi Waujito/youtubeUnblock dilluti0n/dpibreak GVCoder09/NoDPI xvzc/SpoofDPI ValdikSS/GoodbyeDPI Flowseal/zapret-discord-youtube romanvht/ByeByeDPI Runnin4ik/dpi-detector XTLS/Xray-core SagerNet/sing-box apernet/hysteria amnezia-vpn/amneziawg-go william-aqn/microtik-awg3-installer william-aqn/asuswrt-merlin-amneziawg; do
+          for R in DanielLavrushin/b4 DanielLavrushin/b4hub DanielLavrushin/asuswrt-merlin-xrayui DanielLavrushin/b4-agent-skills bol-van/zapret bol-van/zapret2 hufrea/byedpi Waujito/youtubeUnblock dilluti0n/dpibreak GVCoder09/NoDPI xvzc/SpoofDPI ValdikSS/GoodbyeDPI Flowseal/zapret-discord-youtube romanvht/ByeByeDPI Runnin4ik/dpi-detector XTLS/Xray-core SagerNet/sing-box apernet/hysteria amnezia-vpn/amneziawg-go william-aqn/microtik-awg3-installer william-aqn/asuswrt-merlin-amneziawg; do
             gh api "repos/$R/releases?per_page=5" \
               --jq ".[] | {repo:\"$R\", tag:.tag_name, name, prerelease, published:.published_at, url:.html_url, body:((.body//\"\")[:1500])}" \
               >> $OUT/releases.jsonl 2>>$OUT/errors.txt || echo "releases failed: $R" >> $OUT/errors.txt
           done
+          # b4 Companion store versions: history file, a line is added only when a store shows a new version
+          python3 .github/scripts/store_versions.py $OUT/stores.jsonl 2>>$OUT/errors.txt || true
           date -u +%Y-%m-%dT%H:%M:%SZ > $OUT/collected_at.txt
           wc -l $OUT/items.jsonl; cat $OUT/errors.txt
 
