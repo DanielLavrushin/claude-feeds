@@ -1,0 +1,25 @@
+<b>DPI-дайджест · 17.12.2026</b>
+
+<b>Инструменты</b>
+<b>xrayui v0.72.0</b> - статистика трафика по outbound, inbound и клиентам, выгрузка готового JSON-конфига клиента, интерфейсы вроде <code>wgc1</code> в прозрачном прокси, Target strategy и Remote DNS для WireGuard outbound, единое окно логов · <a href="https://github.com/DanielLavrushin/asuswrt-merlin-xrayui/releases/tag/v0.72.0">подробнее</a>
+
+<b>sing-box: disorder для ClientHello</b> - в sing-box появился режим фрагментации <code>disorder</code>: один байт ClientHello уходит с TTL=1, теряется и досылается ядром после остальных сегментов, то есть приходит не по порядку; опция <code>fragment</code> теперь принимает <code>segment</code>, <code>disorder</code> или <code>record</code>. <i>подтверждено в коде</i> · <a href="https://github.com/SagerNet/sing-box/commit/f1a25a57a43386e7928ed5511010d0c8bbaa7747">источник</a>
+
+<b>Xray: XHTTP ближе к Chrome</b> - RPRX пишет, что после PR #7674 клиентский XHTTP packet-up на h2 почти неотличим от Chrome по record layer, а stream-up/stream-one и серверный stream-down еще в работе. <i>подтверждено в коде</i> · <a href="https://github.com/XTLS/Xray-core/issues/7659#issuecomment-7793142354">источник</a>
+
+<b>Xray: заметный паттерн XUDP/Mux</b> - замер показал, что сервер шлет каждый UDP-пакет XUDP двумя TLS-записями (38 байт заголовка Mux и данные), что дает видимый снаружи ритм 38, N, 38, N; склейка подняла скорость WireGuard-over-XUDP и сократила CPU. <i>измерено</i> · <a href="https://github.com/XTLS/Xray-core/issues/7659#issuecomment-7781778068">источник</a>
+
+<b>zapret2: pf на FreeBSD</b> - bol-van обновил документацию: даже на FreeBSD 15+ <code>pf divert-to</code> не может предотвратить повторный захват пакетов, сгенерированных dvtws2, поэтому для перехвата остается ipfw. <i>подтверждено в коде</i> · <a href="https://github.com/bol-van/zapret2/commit/9527665">источник</a>
+
+<b>chimera-project</b> - режим «Exit за WARP» в установщике с SSH-установкой wgcf и откатом при сбое, перебор портов endpoint при блоке UDP у хостинга, исправления AutoBan по внешнему багрепорту · <a href="https://gitlab.com/netwalker071778/chimera-project/-/commit/4a5cb8bd204d565a3062f4b9f260e6216544dd94">подробнее</a>
+
+<b>Обсуждения</b>
+<b>KakaoTalk: SNI в связке с IP</b> - на ntc.party сообщают, что домены Kakao блокируются по SNI только на собственных IP Kakao (тот же SNI к чужому IP или подмена SNI проходят), с дропом после ClientHello без RST, а на портах <code>5223</code>, <code>5228</code>, <code>8080</code> и других TLS к IP Kakao режется даже без SNI. <i>единичный отчет</i> · <a href="https://ntc.party/t/4625/1752">источник</a>
+
+<b>Steam Community не грузится</b> - в issues Flowseal четыре пользователя (МГТС, Дом.ру, Ростелеком и еще один) сообщают, что разделы Сообщество, Профиль и Мастерская не открываются ни с zapret, ни без него, а магазин работает. <i>несколько отчетов</i> · <a href="https://github.com/Flowseal/zapret-discord-youtube/issues/19765">источник</a>
+
+<b>ipobfs через tc без сборки</b> - на ntc.party показали подмену поля IP protocol через <code>tc pedit</code> без модулей ядра; bol-van добавил, что нужно пересчитывать IP checksum (<code>action csum ip</code>), а nft-вариант сломан в ядрах 7.2 и в Ubuntu с бэкпортом. <i>единичный отчет</i> · <a href="https://ntc.party/t/186/15">источник</a>
+
+<b>Частичный блок addons.opera.com</b> - на ntc.party сообщают, что часть IP <code>addons.opera.com</code> отвечает на TCP, но TLS handshake не проходит, при этом на некоторых каналах закрытые адреса доступны. <i>единичный отчет</i> · <a href="https://ntc.party/t/4625/1751">источник</a>
+
+<i>Собрано автоматически.</i>
