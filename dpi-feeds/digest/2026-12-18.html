@@ -1,0 +1,21 @@
+<b>DPI-дайджест · 18.12.2026</b>
+
+<b>Инструменты</b>
+<b>zapret2: фильтр по процессам на Linux</b> - bol-van перенес <code>--filter-applist</code> и <code>--filter-app-status</code> из winws2 в nfqws2, и теперь профиль можно включать только для нужных программ на самом компьютере; для транзитного трафика роутера не работает, а sandbox при этом ослабляется. <i>подтверждено в коде</i> · <a href="https://github.com/bol-van/zapret2/commit/0244544">источник</a>
+
+<b>Flowseal: zapret2 обновлен до 1.0.9</b> - в основную ветку сборки вошли winws2 и Lua-скрипты 1.0.9 (было 1.0.7), сами стратегии этим коммитом не менялись. <i>подтверждено в коде</i> · <a href="https://github.com/Flowseal/zapret-discord-youtube/commit/2f6ef75">источник</a>
+
+<b>discord-drover v0.10</b> - автор программы, которая пускает через прокси только Discord, добавил поддержку нового клиента на Rust: тот грузит библиотеки только из системной папки, поэтому теперь подменяется сам exe-загрузчик. <i>единичный отчет</i> · <a href="https://ntc.party/t/12044/49">источник</a>
+
+<b>chimera-project</b> - балансировщик входов с экспортом конфигов для Xray, sing-box и mihomo, включение «Exit за WARP» на уже установленном сервере, IPv6 тоже уходит в WARP, исправлен geoip-блок, из-за которого Xray не стартовал · <a href="https://gitlab.com/netwalker071778/chimera-project/-/commit/5fc70818c99af994f3c0d3bc92166de7654debc3">подробнее</a>
+
+<b>Обсуждения</b>
+<b>iOS 26 и большой ClientHello</b> - на Habr разработчики приложения разобрали, почему оно висит на мобильном интернете (пример - МегаФон LTE): с <code>X25519MLKEM768</code> ClientHello вырастает примерно до 1,5 КБ, и второй TCP-пакет не доходит до сервера, а с потолком TLS 1.2 (177 байт, один пакет) все работает. <i>единичный отчет</i> · <a href="https://habr.com/ru/articles/1121728/">источник</a>
+
+<b>QUIC: второй Initial от клиента</b> - bol-van объясняет, что <code>quic_initial</code> в zapret2 срабатывает не только на ClientHello: второй Initial клиента обычно несет лишь ACK и PADDING, поэтому fake уходит и на него, а отсечь его можно Lua-фильтром <code>stopif</code>. <i>подтверждено в коде</i> · <a href="https://github.com/bol-van/zapret2/issues/393#issuecomment-7807792330">источник</a>
+
+<b>REALITY и Merkle Tree Certificates</b> - в Xray обсуждают новый формат сертификатов, который Cloudflare, по словам автора issue, начнет выпускать в первом квартале 2027; RPRX считает, что обычный REALITY это почти не затронет, а постквантовую проверку pqv затронет. <i>единичный отчет</i> · <a href="https://github.com/XTLS/Xray-core/issues/7685">источник</a>
+
+<b>Ростелеком, Дальний Восток: 4pda</b> - на ntc.party сообщают о блокировке TLS handshake к <code>cs15f3b.4pda.ws</code>. <i>единичный отчет</i> · <a href="https://ntc.party/t/4625/1753">источник</a>
+
+<i>Собрано автоматически.</i>
