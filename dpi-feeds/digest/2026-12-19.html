@@ -1,0 +1,21 @@
+<b>DPI-дайджест · 19.12.2026</b>
+
+<b>Инструменты</b>
+<b>B4 Companion v1.4.0</b> - в Firefox и Chrome: можно сохранить несколько адресов b4 со своими именами и логинами и переключаться между ними в шапке popup, исправлена путаница с сетом у сайтов, попавших в него по IP · <a href="https://github.com/DanielLavrushin/b4/blob/main/extensions/browser/CHANGELOG.md">подробнее</a>
+
+<b>Flowseal: wssize_fixer для YouTube</b> - режим YoutubeWS перешел с собственного Lua-скрипта на штатный <code>wssize_fixer:wsize=1:scale=1</code> из zapret2: окно занижается на время handshake, а потом пересчитывается обратно до конца соединения, чтобы не терять скорость скачивания. <i>подтверждено в коде</i> · <a href="https://github.com/Flowseal/zapret-discord-youtube/commit/25e5ea9">источник</a>
+
+<b>SpoofDPI: fake-пакеты на Windows</b> - в ветке разработки появились отправка fake и захват пакетов через WinDivert (amd64, нужны права администратора); TUN-режима на Windows нет, в релиз это еще не вошло. <i>подтверждено в коде</i> · <a href="https://github.com/xvzc/SpoofDPI/commit/762500c">источник</a>
+
+<b>zapret2: уточнения по applist на Linux</b> - bol-van ускорил поиск процесса в nfqws2 и дописал документацию: нужны модули <code>tcp_diag</code> и <code>udp_diag</code> (на OpenWrt это пакет <code>kmod-inet-diag</code>), но на роутере фильтр по процессам почти бесполезен, а на Android и для демонов лучше фильтровать по UID. <i>подтверждено в коде</i> · <a href="https://github.com/bol-van/zapret2/commit/43bbe68">источник</a>
+
+<b>chimera-project</b> - исправлен каскад AmneziaWG: после включения полного WARP на выходных узлах handshake проходил, а данные нет · <a href="https://gitlab.com/netwalker071778/chimera-project/-/commit/6ff7405283e8f1d3d4501539df5689434c9c0dc5">подробнее</a>
+
+<b>Обсуждения</b>
+<b>YouTube через NoDPI 2.4-beta.2</b> - бета, которая отправляет ClientHello по нескольким параллельным соединениям (до 16 попыток), дает разный результат: на проводном Ростелекоме в Тыве видео работает, на проводном Билайне не загружается даже первый кадр. <i>единичные отчеты</i> · <a href="https://github.com/GVCoder09/NoDPI/issues/101#issuecomment-7861339418">источник</a>
+
+<b>Сканирование VPS из сети GRFC-NET</b> - bol-van показал на ntc.party лог своего сервера: с <code>194.165.22.100</code> пришли два SYN на порт <code>443</code> с одного source port с интервалом 800 мс, после чего попытки прекратились. <i>единичный отчет</i> · <a href="https://ntc.party/t/25993/169">источник</a>
+
+<b>ipobfs: выбор номера протокола</b> - bol-van поясняет, что XOR с фиксированным значением сохраняет различие TCP, UDP и ICMP, но не дает выбрать, во что они превратятся, а выбор пригодился бы, если фильтр где-то пропускает, например, EIGRP или SCTP; для одного VPN-туннеля хватит подмены одного протокола. <i>единичный отчет</i> · <a href="https://ntc.party/t/186/19">источник</a>
+
+<i>Собрано автоматически.</i>
