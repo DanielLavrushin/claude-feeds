@@ -1,0 +1,26 @@
+<b>DPI-дайджест · 23.12.2026</b>
+<b>Инструменты</b>
+<b>B4 v1.96.0</b> - новая вкладка Strategy с отрисовкой первых пакетов соединения (сегменты, fake, тайминги), выбор порядка фрагментов для QUIC Initial и DNS, удаление AAAA-записей для доменов сета · <a href="https://github.com/DanielLavrushin/b4/releases/tag/v1.96.0">подробнее</a>
+
+<b>b4hub v1.13.0</b> - поддержка сетов с удалением AAAA и отдельным порядком фрагментов QUIC/DNS, исправления безопасности зеркал и лимит попыток входа через API · <a href="https://github.com/DanielLavrushin/b4hub/releases/tag/v1.13.0">подробнее</a>
+
+<b>sing-box: disorder для ClientHello</b> - в ветке testing появился режим фрагментации <code>disorder</code>: один байт ClientHello уходит с TTL=1 и теряется по дороге, сервер получает его только ретрансмитом, то есть не по порядку (на Windows разрез ставится внутри SNI). <i>подтверждено в коде</i> · <a href="https://github.com/SagerNet/sing-box/commit/f1f7c9582">источник</a>
+
+<b>Xray-core v26.12.22</b> - HTTP/2 у клиентов теперь по умолчанию имитирует Chromium, XTLS Vision отслеживает границы TLS-записей между записями, в Finalmask добавлен TURN (пока только UDP), обновлены User-Agent под двухнедельный цикл Chrome и Firefox. <i>подтверждено в коде</i> · <a href="https://github.com/XTLS/Xray-core/releases/tag/v26.12.22">источник</a>
+
+<b>zapret2: blockcheck на Lua</b> - bol-van вшил в nfqws2 luaposix и linenoise и добавил режим <code>--interpreter</code>, сейчас делает прототип blockcheck прямо на nfqws2. <i>подтверждено в коде</i> · <a href="https://github.com/bol-van/zapret2/issues/11#issuecomment-7952948490">источник</a>
+
+<b>Обсуждения</b>
+<b>Китай: дроп ClientHello из двух сегментов</b> - у абонентов China Telecom (Чжэцзян, похожее в Шанхае) периодически, окнами по 6-9 минут, новые TLS-соединения с ClientHello больше MSS (post-quantum <code>X25519MLKEM768</code>, ~1600-1700 байт) зависают, а однопакетный ClientHello проходит; авторы Xray отказались ослаблять проверку REALITY. <i>измерено, несколько отчетов</i> · <a href="https://github.com/XTLS/Xray-core/issues/7738">источник</a>
+
+<b>ТСПУ отрубает интернет после обращения к IP</b> - на ntc.party сообщают, что соединение с <code>packages.linuxmint.com</code> (<code>208.77.20.11</code>, <code>208.77.20.19</code>) у Ростелекома в Сибири на 15 минут отключает большую часть интернета, при этом российские ресурсы доступны. <i>единичный отчет</i> · <a href="https://ntc.party/t/4625/1755">источник</a>
+
+<b>Билайн: блокировка IP Bilibili и 8.8.4.4</b> - на ntc.party сообщают, что на мобильном Билайне в Ростове-на-Дону блокируются TCP-соединения к ряду IP Bilibili (AS17497, AS24429, AS21859) и ко второму адресу Google DNS <code>8.8.4.4</code>. <i>единичный отчет</i> · <a href="https://ntc.party/t/4625/1756">источник</a>
+
+<b>Google Video: нестабильный старт TLS</b> - замер в обсуждении zapret2: на проблемных узлах Google Video одиночное подключение через nfqws2 с multidisorder проходит в 8 из 16 случаев, а повторные попытки с интервалом 160 мс - в 15-16 из 16. <i>измерено, единичный отчет</i> · <a href="https://github.com/bol-van/zapret2/discussions/396">источник</a>
+
+<b>Discord: голос и RTC</b> - у пользователей Flowseal на Ростелекоме, МГТС и МТС за последние дни выросли пинг и зависания на подключении к голосовым серверам Discord, смена стратегий не помогает. <i>несколько отчетов</i> · <a href="https://github.com/Flowseal/zapret-discord-youtube/issues/19918">источник</a>
+
+<b>YouTube через WARP</b> - на ntc.party сообщают (3 пользователя), что через Cloudflare WARP видео YouTube грузятся, а комментарии, рекомендации и поиск отваливаются, днем на время отпускает. <i>несколько отчетов</i> · <a href="https://ntc.party/t/15292/1310">источник</a>
+
+<i>Собрано автоматически.</i>
