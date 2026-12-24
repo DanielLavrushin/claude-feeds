@@ -1,0 +1,15 @@
+<b>DPI-дайджест · 24.12.2026</b>
+
+<b>Инструменты</b>
+<b>zapret2: сборка ClientHello с 0-RTT</b> - bol-van в nfqws2 исправил reasm для случая, когда за многосегментным TLS 1.3 ClientHello в том же <code>write()</code> идут early data: раньше сборка срывалась и ClientHello уходил к DPI без desync. <i>подтверждено в коде</i> · <a href="https://github.com/bol-van/zapret2/commit/4f73c04">источник</a>
+
+<b>asuswrt-merlin-amneziawg v1.5.33</b> - защита от утечки адреса через WebRTC при политике Geo (v1.5.31-1.5.32), найденное анализом трафика теперь добавляется в исключения сразу подсетями или целыми AS · <a href="https://github.com/william-aqn/asuswrt-merlin-amneziawg/releases/tag/v1.5.33">подробнее</a>
+
+<b>chimera-project</b> - миграция конфигов под flat-формат outbound-ов Xray v26.12.22 (убраны обертки vnext/servers) и новый Exit-WARP Guard с автопереходом на direct при падении туннеля · <a href="https://gitlab.com/netwalker071778/chimera-project/-/commit/e49e62eac721c03c1d81e08513c9ccb433f8f9cd">подробнее</a>
+
+<b>Обсуждения</b>
+<b>Китай: дроп ClientHello из двух сегментов</b> - в China Telecom (Чжэцзян, Шанхай) окнами по 6-9 минут каждые 40-90 минут теряются новые соединения, где ClientHello (раздутый <code>X25519MLKEM768</code>) разбит на 2 TCP-сегмента, а однопакетный ClientHello проходит; автор приложил A/B-замеры, Xray добавлять обход не будет. <i>несколько отчетов</i> · <a href="https://github.com/XTLS/Xray-core/issues/7738">источник</a>
+
+<b>Сканеры ГРЧЦ по UDP</b> - на ntc.party сообщают, что сканеры ФГУП ГРЧЦ стучатся на VPS по UDP-портам <code>137</code>, <code>500</code>, <code>4500</code>, <code>2123</code>, <code>427</code>, <code>1813</code>, <code>2152</code>, ровно по 7 попыток. <i>единичный отчет</i> · <a href="https://ntc.party/t/25993/173">источник</a>
+
+<i>Собрано автоматически.</i>
