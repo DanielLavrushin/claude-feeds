@@ -1,0 +1,26 @@
+<b>DPI-дайджест · 25.12.2026</b>
+<b>Инструменты</b>
+<b>zapret2: reasm с 0-RTT</b> - bol-van исправил сборку ClientHello в nfqws2: если ClientHello не влезал в один сегмент и за ним в том же <code>write()</code> шли TLS 1.3 early data (повторное подключение по session ticket), reasm срывался и ClientHello уходил без desync; заодно reasm не начинается, если длина TLS-записи больше буфера. <i>подтверждено в коде</i> · <a href="https://github.com/bol-van/zapret2/issues/400">источник</a>
+
+<b>Xray-core: TURN в finalmask</b> - маскировка через TURN-relay теперь принимает несколько серверов с перебором при отказе и TURN поверх TLS (<code>tlsConfig</code> для сервера). <i>подтверждено в коде</i> · <a href="https://github.com/XTLS/Xray-core/commit/4bffb57">источник</a>
+
+<b>sing-box 1.15 beta: ротация соединений</b> - у HTTP/2 и HTTP/3 клиентов и у Naive появилась опция <code>connection_rotation_interval</code> - периодическая замена долгоживущего соединения новым. <i>подтверждено в коде</i> · <a href="https://github.com/SagerNet/sing-box/commit/ccff3057e">источник</a>
+
+<b>asuswrt-merlin-amneziawg</b> - v1.5.33-1.5.35: из анализа трафика можно сразу добавлять исключения подсетями и целыми AS, устройства с лимитом скорости в QoS больше не идут мимо VPN, правила возвращаются после перезапуска файрвола и QoS · <a href="https://github.com/william-aqn/asuswrt-merlin-amneziawg/releases/tag/v1.5.35">подробнее</a>
+
+<b>chimera-project</b> - ретенция querylog AdGuard Home сокращена до 24 часов, чтобы не забивать диск entry-нод · <a href="https://gitlab.com/netwalker071778/chimera-project/-/commit/c1ae7f0dd5ad5428d0275c31f1e3ee7d313ff3fd">подробнее</a>
+
+<b>Обсуждения</b>
+<b>Узлы GGC без wssize на реальном соединении</b> - Flowseal предлагает придержать SYN браузера, прогреть TLS с того же локального порта с wssize <code>1:1</code> и потом отпустить реальный SYN с нормальным окном (кэш, по его наблюдениям, около 5 минут); bol-van отмечает, что прогрев требует хотя бы ServerHello, а браузер за 250-300 мс уходит на другой IP или IPv6 с новым портом. <i>единичный отчет</i> · <a href="https://ntc.party/t/21161/1456">источник</a>
+
+<b>zapret2 на Windows: window update</b> - bol-van пояснил, что windivert не перехватывает отдельный window update (пример: SYN+ACK с окном 0 и scale 14, затем пустой ACK с окном), поэтому проверка окна может ошибаться без полного перехвата <code>--wf-tcp-empty=1 --wf-tcp-out=443 --wf-tcp-in=443</code>. <i>единичный отчет</i> · <a href="https://github.com/bol-van/zapret2/issues/400#issuecomment-8025241036">источник</a>
+
+<b>Временное воздействие на входящий TLS</b> - в PR к zapret2 предложена экспериментальная идея влиять на входящий TLS временно, без изменения исходного Window Scale и постоянной коррекции окна; bol-van обещал посмотреть идею и переписать сам, если сработает. <i>единичный отчет</i> · <a href="https://github.com/bol-van/zapret2/pull/399#issuecomment-8023869580">источник</a>
+
+<b>Блокировка 16-20 КБ на <code>zen-browser.app</code></b> - на ntc.party сообщают о характерном обрыве после 16-20 КБ на сайте браузера и его домене загрузок. <i>единичный отчет</i> · <a href="https://ntc.party/t/4625/1757">источник</a>
+
+<b>Wikipedia у Lovit</b> - на ntc.party сообщают, что <code>wikipedia.org</code> с поддоменами снова недоступна у провайдера Lovit. <i>единичный отчет</i> · <a href="https://ntc.party/t/4625/1758">источник</a>
+
+<b>byedpi 17.3: отчеты о переполнениях</b> - в hufrea/byedpi пришли три отчета ASan о переполнении буфера (генерация TLS fake с рандомизацией, плагин Shadowsocks, <code>mod_http</code>), автор пока не ответил. <i>единичный отчет</i> · <a href="https://github.com/hufrea/byedpi/issues/435">источник</a>
+
+<i>Собрано автоматически.</i>
