@@ -1,0 +1,19 @@
+<b>DPI-дайджест · 26.12.2026</b>
+
+<b>Инструменты</b>
+<b>zapret2: zapret-checker</b> - bol-van выложил прототип blockcheck на Lua: стратегии задаются таблицами аргументов <code>nfqws2</code> без проблем с экранированием, есть параллельные попытки и интерактивный режим, пока как основа для собственных тестеров (Linux nftables, FreeBSD, Cygwin). <i>подтверждено в коде</i> · <a href="https://github.com/bol-van/zapret2/commit/ecb8117">источник</a>
+
+<b>byedpi: исправления памяти</b> - hufrea исправил разбор <code>Host:</code> из одних пробелов, который при <code>--mod-http</code> приводил к записи с отрицательной длиной; еще два отчета о переполнении (Shadowsocks-режим и <code>randomize_tls</code>) пока открыты, одно уже воспроизведено. <i>подтверждено в коде</i> · <a href="https://github.com/hufrea/byedpi/commit/856cc48">источник</a>
+
+<b>chimera-project</b> - самовосстановление правил policy-routing <code>fwmark</code> → table для AWG-каскада, потерю которых не видели health-чеки · <a href="https://gitlab.com/netwalker071778/chimera-project/-/commit/20cdaf97feea3baddf44618912f518ad53bdcfd8">подробнее</a>
+
+<b>Обсуждения</b>
+<b>DoH режут по SNI</b> - в byedpi сообщают, что ТСПУ блокирует DoH по имени сервера в SNI, а запрос к DoH-серверу по IP-адресу (у тех немногих, что имеют сертификат на IP) проходит. <i>единичный отчет</i> · <a href="https://github.com/hufrea/byedpi/issues/377#issuecomment-8060721793">источник</a>
+
+<b>WARP по UDP</b> - на ntc.party сообщают, что примерно с 24.12 Cloudflare WARP в режиме с UDP зависает при подключении даже с zapret, режим только HTTPS работает. <i>единичный отчет</i> · <a href="https://ntc.party/t/15292/1317">источник</a>
+
+<b>Xray: TURN по TCP/TLS</b> - предложено расширить FinalMask <code>turn</code>, чтобы в сетях без исходящего UDP клиент доходил до TURN-сервера по TCP или TLS и все равно получал UDP-relay. <i>предложение</i> · <a href="https://github.com/XTLS/Xray-core/issues/7753">источник</a>
+
+<b>Xray Vision: инъекция маркера</b> - описан теоретический сценарий, где сайт, сотрудничающий с цензором, через свой TLS вставляет данные, по которым можно отличить Vision-туннель. <i>теоретический анализ</i> · <a href="https://github.com/XTLS/Xray-core/issues/7769">источник</a>
+
+<i>Собрано автоматически.</i>
