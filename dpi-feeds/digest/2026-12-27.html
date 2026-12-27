@@ -1,0 +1,20 @@
+<b>DPI-дайджест · 27.12.2026</b>
+<b>Инструменты</b>
+<b>xrayui v0.73.0</b> - в интерфейсе появились Excluded IPs для sniffing, тег правила, Happy Eyeballs и IPv6 only, пропуск проверки соединения для outbound, режим «DNS only through Xray» и сохранение outbound в формате Xray-core 26.12.22 · <a href="https://github.com/DanielLavrushin/asuswrt-merlin-xrayui/releases/tag/v0.73.0">подробнее</a>
+
+<b>Xray-core: HTTP/2 как у Firefox и Safari</b> - в common/http2 добавлена имитация HTTP/2 этих браузеров, она используется вместе с их TLS-отпечатками, чтобы HTTP/2-слой не выдавал клиент. <i>подтверждено в коде</i> · <a href="https://github.com/XTLS/Xray-core/commit/9ace5d9">источник</a>
+
+<b>DPIBreak: autottl и транзит</b> - исправлена гонка в <code>--fake-autottl</code>, из-за которой fake иногда уходил с <code>--fake-ttl</code> вместо вычисленного числа хопов, а на nftables теперь обрабатывается и ClientHello, идущий транзитом через роутер или VPN-сервер (пока в Unreleased). <i>подтверждено в коде</i> · <a href="https://github.com/dilluti0n/dpibreak/commit/e81f2d2">источник</a>
+
+<b>ByeDPI: исправления безопасности</b> - hufrea закрыл переполнение буфера в <code>randomize_tls</code> при разборе key_share и проверку типа адреса в плагине Shadowsocks. <i>подтверждено в коде</i> · <a href="https://github.com/hufrea/byedpi/commit/306b65d">источник</a>
+
+<b>chimera-project</b> - 4 коммита: исправления WARP-пула и domain_strategy, нативный IPv6 в пробах, встроен Telegram-бот управления VPS · <a href="https://gitlab.com/netwalker071778/chimera-project/-/commit/32ba10e685ab2a63f44aa1226229de879ae335e5">подробнее</a>
+
+<b>Обсуждения</b>
+<b>googlevideo: блок по 3 байтам ответа сервера</b> - bol-van в обсуждении PR к zapret2 пишет, что на проблемных серверах googlevideo TLS рвут по сигнатуре <code>16 03 [1-3]</code> в ответе сервера, поэтому окно сервера должно быть не больше 2 байт, что недостижимо через wssize при Window Scale больше 1, а предложенный трюк с <code>th_win=0</code> не помогает против Linux-серверов: их persist probe пустой. <i>единичный отчет</i> · <a href="https://github.com/bol-van/zapret2/pull/399#issuecomment-8094674774">источник</a>
+
+<b>Мегафон: GGC режут по порту 443</b> - на ntc.party сообщают, что к кэшу Google внутри Мегафона (svx2) перестали проходить соединения на <code>tcp:443</code>, при этом <code>tcp:80</code> работает. <i>единичный отчет</i> · <a href="https://ntc.party/t/26415/422">источник</a>
+
+<b>DoH по SNI</b> - в issue ByeDPI пересказывают отчет, что ТСПУ режет DoH по SNI резолвера, а DoH-серверы с сертификатом на IP, указанные по адресу без домена, проходят. <i>единичный отчет</i> · <a href="https://github.com/hufrea/byedpi/issues/377#issuecomment-8102921190">источник</a>
+
+<i>Собрано автоматически.</i>
