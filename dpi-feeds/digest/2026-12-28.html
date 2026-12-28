@@ -1,0 +1,23 @@
+<b>DPI-дайджест · 28.12.2026</b>
+
+<b>Инструменты</b>
+<b>NoDPI v2.4-beta.3</b> - GVCoder09 добавил для видеосерверов Google, которые DPI фильтрует по IP и началу ответа сервера, старт соединения с TCP-окном в 2 байта: начало ответа дробится на части и DPI его не узнает (только Windows, отключается <code>--no-small-window</code>). <i>подтверждено в коде</i> · <a href="https://github.com/GVCoder09/NoDPI/discussions/108">источник</a>
+
+<b>sing-box: wrong-ttl для TLS spoof</b> - в ветке testing появился метод <code>wrong-ttl</code> с параметром <code>tls_spoof_ttl</code>: фейковый ClientHello уходит с заниженным TTL и не доходит до сервера. <i>подтверждено в коде</i> · <a href="https://github.com/SagerNet/sing-box/commit/20061654e0aa2892c59952fe3eaa64dac67214a6">источник</a>
+
+<b>zapret2: blockcheck на lua</b> - bol-van продолжает переносить blockcheck в zapret-checker на lua (первая часть перевода, режим симуляции). <i>подтверждено в коде</i> · <a href="https://github.com/bol-van/zapret2/commit/8e10b24">источник</a>
+
+<b>chimera-project</b> - пул WARP поверх AmneziaWG с сохранением Jc/I1-I5, уведомления и суточный дайджест банов fail2ban, профили сетевого стека по объему RAM · <a href="https://gitlab.com/netwalker071778/chimera-project/-/commit/0426e536ddfb5ce831887785c2b90627a9906652">подробнее</a>
+
+<b>Обсуждения</b>
+<b>"Проклятые" узлы GGC</b> - bol-van в zapret2 уточняет, что такие серверы гасят по 3 байтам <code>16 03 [1-3]</code> из ответа сервера, поэтому окно сервера должно быть не больше 2 байт с учетом scale; на этой неделе то же подтверждают NoDPI, обсуждения на ntc.party и жалобы на YouTube у Flowseal. <i>несколько отчетов</i> · <a href="https://github.com/bol-van/zapret2/pull/399#issuecomment-8094674774">источник</a>
+
+<b>Steam Community и фильтрация по имени</b> - автор на Habr замерил, что <code>community.fastly.steamstatic.com</code> рвется по RST примерно через 19 секунд, а <code>shared.fastly.steamstatic.com</code> на том же IP и порту работает, из-за чего страница сообщества висит пустой; что это именно ТСПУ, он доказать не смог. <i>единичный отчет</i> · <a href="https://habr.com/ru/articles/1125814/">источник</a>
+
+<b>Mozilla push по SNI</b> - на ntc.party сообщают, что <code>push.services.mozilla.com</code> блокируется по SNI, когда резолвится в Google Cloud, похоже на блокировку GGC. <i>единичный отчет</i> · <a href="https://ntc.party/t/4625/1761">источник</a>
+
+<b>GGC Мегафона</b> - на ntc.party сообщают, что узел GGC Мегафона перестал отвечать на <code>tcp/443</code>, при этом <code>tcp/80</code> соединяется. <i>единичный отчет</i> · <a href="https://ntc.party/t/26415/422">источник</a>
+
+<b>IPv6-туннели</b> - на ntc.party сообщают, что у туннеля 6in4 перестают приходить входящие пакеты, хотя IPv4-адрес туннеля не заблокирован, и новые туннели в других странах отваливаются через несколько часов. <i>единичный отчет</i> · <a href="https://ntc.party/t/25578/3">источник</a>
+
+<i>Собрано автоматически.</i>
