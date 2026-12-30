@@ -1,0 +1,39 @@
+<b>DPI-дайджест · 30.12.2026</b>
+
+<b>Инструменты</b>
+<b>B4 v1.97.0</b> - пресеты из десяти готовых TCP-стратегий, фейк из одного байта <code>0x16</code>, точка разреза SNI Label Split внутри частей имени, режим Server speaks first для MTProto-прокси, Dynamic DNS через DuckDNS; убрана ClientHello Mutation · <a href="https://github.com/DanielLavrushin/b4/releases/tag/v1.97.0">подробнее</a>
+
+<b>b4hub v1.14.0</b> - поддержка наборов с SNI Label Split и фейком <code>0x16</code>, SNI mutation убрана из новых наборов · <a href="https://github.com/DanielLavrushin/b4hub/releases/tag/v1.14.0">подробнее</a>
+
+<b>xrayui v0.74.1</b> - Firewall в настройках Freedom outbound, исправлен запуск Xray-core 26.12.22 на роутерах с busybox из Entware, скрытие публичных IP в логах · <a href="https://github.com/DanielLavrushin/asuswrt-merlin-xrayui/releases/tag/v0.74.1">подробнее</a>
+
+<b>NoDPI v2.4: decoy-соединение</b> - против заморозки после ~16 КБ на Cloudflare, Hetzner, DigitalOcean и OVH GVCoder09 сначала открывает к серверу соединение с разрешенным SNI, а затем настоящее с того же локального порта. <i>подтверждено в коде</i> · <a href="https://github.com/GVCoder09/NoDPI/releases/tag/v2.4">источник</a>
+
+<b>NoDPI v2.4: TCP-окно 2 байта</b> - для видеосерверов Google, фильтруемых по первым байтам ответа, маленькое окно теперь работает и на Linux (правило nftables), применяется к кэшам Google в сетях провайдеров и пробуется для других неотвечающих сайтов. <i>подтверждено в коде</i> · <a href="https://github.com/GVCoder09/NoDPI/issues/101#issuecomment-8185399735">источник</a>
+
+<b>Xray-core: tsudoku</b> - в Finalmask добавлена маскировка tsudoku для TCP и UDP вместо прежней sudoku; детали формата из коммита неясны. <i>подтверждено в коде</i> · <a href="https://github.com/XTLS/Xray-core/commit/fcb1f68">источник</a>
+
+<b>Xray-core: h2 по fingerprint</b> - MASQUE-клиент и gRPC-транспорт переведены на общий HTTP/2-клиент, так что их h2-настройки и User-Agent следуют выбранному fingerprint. <i>подтверждено в коде</i> · <a href="https://github.com/XTLS/Xray-core/commit/0647976">источник</a>
+
+<b>zapret2: zapret-checker</b> - bol-van продолжает переносить blockcheck на lua (часть 5). <i>подтверждено в коде</i> · <a href="https://github.com/bol-van/zapret2/commit/0c35713">источник</a>
+
+<b>chimera-project</b> - серия фиксов mieru-каскада: только IPv4 для mita, mark вместо cgroup-матчера на ядре 7.0, быстрый отказ IPv6 с откатом на IPv4 · <a href="https://gitlab.com/netwalker071778/chimera-project/-/commit/23229907c39e3f1f9ff791ba6f917e675f4310c8">подробнее</a>
+
+<b>Обсуждения</b>
+<b>YouTube: видео не грузится</b> - в трекере Flowseal за сутки 6 новых жалоб (Seven Sky, Yota, Ростелеком СПб, Дом.ру и др.): страница открывается, а видео висит на всех стратегиях. <i>несколько отчетов</i> · <a href="https://github.com/Flowseal/zapret-discord-youtube/issues/20028">источник</a>
+
+<b>Кэши Google в сетях провайдеров</b> - на ntc.party сообщают, что третий день режется TLS к российским GGC-узлам <code>*.googlevideo.com</code>; автор NoDPI по логам с Билайна тоже связывает большинство зависаний с кэшами Google внутри сети провайдера. <i>несколько отчетов</i> · <a href="https://ntc.party/t/26415/427">источник</a>
+
+<b>Билайн: 16 КБ на Akamai</b> - на ntc.party сообщают о блоке по 16 КБ для <code>*.akamaized.net</code> при резолве в Akamai, из-за этого не грузятся картинки Battle.net. <i>единичный отчет</i> · <a href="https://ntc.party/t/4625/1767">источник</a>
+
+<b>IPv6: handshake проходит, данные режутся</b> - в chimera-project описан случай на dual-stack ноде: ТСПУ пропускает TCP handshake по IPv6 и режет данные, Go-клиент не откатывается на IPv4, решение - только A-записи. <i>единичный отчет</i> · <a href="https://gitlab.com/netwalker071778/chimera-project/-/commit/bd982e8c67b5a47028256b72785eaa36c903483f">источник</a>
+
+<b>Задержки ~5 с при открытии сайтов</b> - на ntc.party два пользователя (Билайн и неуказанный провайдер) сообщают о паузе от 5 секунд на многих адресах, один пишет, что отключение TLS 1.3 в Firefox убирает задержку. <i>единичный отчет</i> · <a href="https://ntc.party/t/15292/1338">источник</a>
+
+<b>XHTTP отличается от Chrome по размерам TLS-записей</b> - в Xray измерено: на загрузке 30 МБ клиент шлет ~3800 записей по 43 байта (WINDOW_UPDATE на каждые 8 КиБ) против 20 у Chrome, а в stream-режимах записи по 8218 байт вместо 16401; RPRX переоткрыл задачу. <i>измерено</i> · <a href="https://github.com/XTLS/Xray-core/issues/7659">источник</a>
+
+<b>Hysteria2 выдает себя на active probing</b> - inbound в Xray отвечает QUIC Version Negotiation на часть больших случайных UDP-пакетов даже с salamander, предложено выключать это через опцию quic-go. <i>единичный отчет</i> · <a href="https://github.com/XTLS/Xray-core/discussions/7813">источник</a>
+
+<b>Блок по ключу X25519MLKEM768 не подтвердился</b> - автор NoDPI не смог воспроизвести блокировку по PQ-ключу и не нашел случая, где помогает дробление всего ClientHello. <i>единичный отчет</i> · <a href="https://github.com/GVCoder09/NoDPI/issues/99#issuecomment-8180872711">источник</a>
+
+<i>Собрано автоматически.</i>
